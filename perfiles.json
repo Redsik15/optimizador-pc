@@ -1,0 +1,129 @@
+{
+  "Gaming": {
+    "descripcion": "Máximo rendimiento: libera RAM, pausa tareas de fondo, mouse 1:1 y la GPU a full con Afterburner.",
+    "planEnergia": "alto",
+    "ocultarIconos": true,
+    "fondo": "",
+    "estilo": {
+      "tema": "oscuro",
+      "colorAcento": "#7C3AED",
+      "colorEnBarras": true,
+      "transparencia": false,
+      "barraTareas": {
+        "alineacion": "centro",
+        "ocultarAuto": true,
+        "buscador": "oculto",
+        "vistaTareas": false
+      }
+    },
+    "modoJuego": true,
+    "notificaciones": false,
+    "grabacionXbox": false,
+    "aceleracionMouse": false,
+    "animaciones": false,
+    "pausarSegundoPlano": true,
+    "liberarRAM": true,
+    "cerrarProcesos": [
+      "OneDrive",
+      "Teams",
+      "ms-teams",
+      "Slack",
+      "Zoom",
+      "AdobeCollabSync"
+    ],
+    "afterburnerPerfil": 1,
+    "abrirProgramas": [
+      "C:\\Program Files (x86)\\Steam\\steam.exe",
+      "%LOCALAPPDATA%\\Discord\\Update.exe --processStart Discord.exe"
+    ],
+    "prioridadAlta": [],
+    "bloquearSitios": [],
+    "limpiarTemporales": true,
+    "vaciarDNS": true
+  },
+  "Estudio": {
+    "descripcion": "Concentración: tema oscuro, escritorio limpio, redes sociales bloqueadas y la GPU en silencio.",
+    "planEnergia": "equilibrado",
+    "ocultarIconos": true,
+    "fondo": "",
+    "estilo": {
+      "tema": "oscuro",
+      "colorAcento": "#4FA3A5",
+      "colorEnBarras": true,
+      "transparencia": true,
+      "barraTareas": {
+        "alineacion": "centro",
+        "ocultarAuto": true,
+        "buscador": "oculto",
+        "vistaTareas": false
+      }
+    },
+    "modoJuego": false,
+    "notificaciones": false,
+    "grabacionXbox": true,
+    "aceleracionMouse": true,
+    "animaciones": true,
+    "pausarSegundoPlano": false,
+    "liberarRAM": false,
+    "cerrarProcesos": [
+      "steam",
+      "steamwebhelper",
+      "EpicGamesLauncher",
+      "Battle.net",
+      "RiotClientServices",
+      "Discord",
+      "Spotify",
+      "MSIAfterburner",
+      "RTSS",
+      "RTSSHooksLoader64",
+      "EncoderServer"
+    ],
+    "afterburnerPerfil": 2,
+    "abrirProgramas": [],
+    "prioridadAlta": [],
+    "bloquearSitios": [
+      "youtube.com",
+      "instagram.com",
+      "tiktok.com",
+      "twitter.com",
+      "x.com",
+      "facebook.com",
+      "reddit.com",
+      "twitch.tv",
+      "netflix.com"
+    ],
+    "limpiarTemporales": false,
+    "vaciarDNS": true
+  },
+  "Normal": {
+    "descripcion": "Día a día: tema claro, todo visible y Windows funcionando normal, sin bloqueos.",
+    "planEnergia": "equilibrado",
+    "ocultarIconos": false,
+    "fondo": "",
+    "estilo": {
+      "tema": "claro",
+      "colorAcento": "#6366F1",
+      "colorEnBarras": false,
+      "transparencia": true,
+      "barraTareas": {
+        "alineacion": "centro",
+        "ocultarAuto": false,
+        "buscador": "icono",
+        "vistaTareas": true
+      }
+    },
+    "modoJuego": true,
+    "notificaciones": true,
+    "grabacionXbox": true,
+    "aceleracionMouse": true,
+    "animaciones": true,
+    "pausarSegundoPlano": false,
+    "liberarRAM": false,
+    "cerrarProcesos": [],
+    "abrirProgramas": [],
+    "prioridadAlta": [],
+    "bloquearSitios": [],
+    "limpiarTemporales": false,
+    "vaciarDNS": true
+  }
+}

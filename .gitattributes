@@ -1,0 +1,14 @@
+# Los scripts de Windows se guardan tal cual (UTF-8 con BOM y saltos CRLF):
+# PowerShell 5.1 necesita el BOM para leer bien los acentos, y cmd.exe espera CRLF.
+*.ps1  -text
+*.bat  -text
+*.cmd  -text
+
+*.json text
+*.md   text eol=lf
+*.yml  text eol=lf
+
+*.ico  binary
+*.png  binary
+*.jpg  binary
+*.mp4  binary

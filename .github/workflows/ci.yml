@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: PSScriptAnalyzer + validación
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sintaxis de PowerShell
+        shell: powershell
+        run: |
+          $errores = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD\Optimizador.ps1", [ref]$null, [ref]$errores) | Out-Null
+          if ($errores.Count) { $errores | ForEach-Object { Write-Error $_.Message }; exit 1 }
+          Write-Host 'Optimizador.ps1: sin errores de sintaxis'
+
+      - name: Codificación (UTF-8 con BOM y CRLF)
+        shell: powershell
+        run: |
+          $bytes = [IO.File]::ReadAllBytes("$PWD\Optimizador.ps1")
+          if ($bytes[0] -ne 0xEF -or $bytes[1] -ne 0xBB -or $bytes[2] -ne 0xBF) { Write-Error 'Optimizador.ps1 tiene que estar en UTF-8 con BOM'; exit 1 }
+          foreach ($f in 'Optimizador.ps1', 'Iniciar.bat', 'CrearAccesosDirectos.bat') {
+            $txt = [IO.File]::ReadAllText("$PWD\$f")
+            if (($txt -replace "`r`n", '') -match "`n") { Write-Error "$f tiene saltos de línea LF sueltos (se esperan CRLF)"; exit 1 }
+          }
+          Write-Host 'Codificación correcta'
+
+      - name: perfiles.json válido
+        shell: powershell
+        run: |
+          $perfiles = Get-Content perfiles.json -Raw -Encoding UTF8 | ConvertFrom-Json
+          $nombres = $perfiles.PSObject.Properties.Name
+          if ($nombres.Count -lt 1) { Write-Error 'perfiles.json no tiene perfiles'; exit 1 }
+          foreach ($n in $nombres) {
+            $p = $perfiles.$n
+            if ($p.planEnergia -and $p.planEnergia -notin 'alto', 'maximo', 'equilibrado', 'ahorro') { Write-Error "${n}: planEnergia inválido"; exit 1 }
+            if ($p.afterburnerPerfil -and ($p.afterburnerPerfil -lt 1 -or $p.afterburnerPerfil -gt 5)) { Write-Error "${n}: afterburnerPerfil fuera de 1-5"; exit 1 }
+          }
+          Write-Host "Perfiles: $($nombres -join ', ')"
+
+      - name: PSScriptAnalyzer
+        shell: powershell
+        run: |
+          if (-not (Get-Module -ListAvailable PSScriptAnalyzer)) {
+            Install-Module PSScriptAnalyzer -Scope CurrentUser -Force -SkipPublisherCheck
+          }
+          $resultados = Invoke-ScriptAnalyzer -Path . -Recurse -Settings .\PSScriptAnalyzerSettings.psd1
+          $resultados | Format-Table -AutoSize RuleName, Severity, ScriptName, Line, Message | Out-String -Width 220 | Write-Host
+          $errores = @($resultados | Where-Object Severity -eq 'Error')
+          if ($errores.Count) { Write-Error "PSScriptAnalyzer encontró $($errores.Count) errores"; exit 1 }
+          Write-Host "Sin errores ($(@($resultados).Count) avisos informativos)"
